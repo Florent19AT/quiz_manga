@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Mangas</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #FFF5E6;
+            color: #000;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: url('https://i.imgur.com/JQJQJQJ.png');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        h1 {
+            color: #FF6B6B;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #FFD166;
+            padding-bottom: 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .quiz-container {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            padding: 25px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border: 2px solid #FFD166;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 1px solid #FFD166;
+        }
+
+        .question h3 {
+            color: #FF6B6B;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+
+        .options {
+            margin-top: 10px;
+        }
+
+        .option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #FFF;
+            border: 2px solid #FFD166;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            background-color: #FFE6B3;
+            transform: scale(1.02);
+        }
+
+        .option.selected {
+            background-color: #FFD166;
+            border-color: #FF6B6B;
+        }
+
+        .option.correct {
+            background-color: #A5DD9B;
+            border-color: #4CAF50;
+        }
+
+        .option.incorrect {
+            background-color: #F8A9A9;
+            border-color: #F44336;
+        }
+
+        button {
+            background-color: #FF6B6B;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            background-color: #FF4757;
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none;
+        }
+
+        #score {
+            color: #FF6B6B;
+            font-size: 1.5em;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            border-left: 4px solid #FFD166;
+            font-style: italic;
+            display: none;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>✨ Quiz Manga pour Collégiens ✨</h1>
+    <div class="quiz-container">
+        <div id="quiz">
+            <!-- Les questions seront insérées ici par JavaScript -->
+        </div>
+        <button id="submit-btn">Valider mes réponses</button>
+        <button id="restart-btn" style="display: none;">Recommencer le quiz</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Dans 'One Piece', quel est le rêve de Monkey D. Luffy ?",
+                options: [
+                    "Devenir le Roi des Pirates",
+                    "Devenir le plus fort sabreur du monde",
+                    "Trouver le trésor de Gol D. Roger",
+                    "Devenir l'Amiral en Chef de la Marine"
+                ],
+                correct: 0,
+                explanation: "Luffy veut devenir le Roi des Pirates, un titre légendaire dans l'univers de One Piece ! 🏴‍☠️"
+            },
+            {
+                question: "Quel est le nom du démons à 9 queues scellé en Naruto Uzumaki ?",
+                options: [
+                    "Shukaku",
+                    "Matatabi",
+                    "Kyūbi",
+                    "Kurama"
+                ],
+                correct: 3,
+                explanation: "Le démons à 9 queues scellé en Naruto s'appelle Kurama. C'est aussi un personnage clé de l'histoire ! 🦊"
+            },
+            {
+                question: "Dans 'My Hero Academia', quel est le nom du pouvoir (Alter) de Izuku Midoriya ?",
+                options: [
+                    "One For All",
+                    "All For One",
+                    "Explosion",
+                    "Gravité"
+                ],
+                correct: 0,
+                explanation: "Izuku Midoriya hérite de l'Alter 'One For All', qui lui permet d'utiliser la force de tous ses prédécesseurs. 💥"
+            },
+            {
+                question: "Dans 'Spy x Family', quel est le métier officiel de Loid Forger ?",
+                options: [
+                    "Espion",
+                    "Médecin",
+                    "Professeur",
+                    "Psychiatre"
+                ],
+                correct: 3,
+                explanation: "Loid Forger travaille officiellement comme psychiatre, mais en réalité, il est un espion pour la WISE. 🕵️‍♂️"
+            },
+            {
+                question: "Quel fruit du démon N'est PAS un fruit de type Zoan dans 'One Piece' ?",
+                options: [
+                    "Fruit du Loup (Inu Inu no Mi)",
+                    "Fruit de l'Oiseau (Tori Tori no Mi)",
+                    "Fruit du Feu (Mera Mera no Mi)",
+                    "Fruit du Lézard (Toku Toku no Mi)"
+                ],
+                correct: 2,
+                explanation: "Le Fruit du Feu (Mera Mera no Mi) est un fruit de type Logia, pas Zoan. Les fruits Zoan permettent de se transformer en animal. 🔥"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+
+        const quizContainer = document.getElementById("quiz");
+        const submitBtn = document.getElementById("submit-btn");
+        const restartBtn = document.getElementById("restart-btn");
+        const resultDiv = document.getElementById("result");
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            let questionHTML = `
+                <div class="question">
+                    <h3>Question ${currentQuestion + 1} : ${q.question}</h3>
+                    <div class="options">
+            `;
+
+            q.options.forEach((option, index) => {
+                questionHTML += `
+                    <div class="option" onclick="selectOption(${index})">
+                        <span class="emoji">${getEmoji(index)}</span> ${option}
+                    </div>
+                `;
+            });
+
+            questionHTML += `
+                    </div>
+                    <div class="explanation" id="explanation-${currentQuestion}"></div>
+                </div>
+            `;
+
+            quizContainer.innerHTML = questionHTML;
+        }
+
+        function getEmoji(index) {
+            const emojis = ["🍎", "🍌", "🍊", "🍇"];
+            return emojis[index];
+        }
+
+        function selectOption(index) {
+            const options = document.querySelectorAll(".option");
+            options.forEach((option, i) => {
+                option.classList.remove("selected");
+                if (i === index) {
+                    option.classList.add("selected");
+                    userAnswers[currentQuestion] = i;
+                }
+            });
+        }
+
+        function checkAnswers() {
+            let allAnswered = true;
+            for (let i = 0; i < questions.length; i++) {
+                if (userAnswers[i] === undefined) {
+                    allAnswered = false;
+                    break;
+                }
+            }
+
+            if (!allAnswered) {
+                alert("⚠️ Veuillez répondre à toutes les questions avant de valider !");
+                return;
+            }
+
+            score = 0;
+            questions.forEach((q, i) => {
+                const userAnswer = userAnswers[i];
+                const options = document.querySelectorAll(".option");
+                
+                if (userAnswer === q.correct) {
+                    score++;
+                    options[userAnswer].classList.add("correct");
+                } else {
+                    options[userAnswer].classList.add("incorrect");
+                    options[q.correct].classList.add("correct");
+                }
+
+                const explanationDiv = document.getElementById(`explanation-${i}`);
+                explanationDiv.textContent = q.explanation;
+                explanationDiv.style.display = "block";
+            });
+
+            submitBtn.style.display = "none";
+            restartBtn.style.display = "inline-block";
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = `
+                <p>Ton score : <span id="score">${score}/${questions.length}</span></p>
+                <p>${getResultMessage()}</p>
+            `;
+        }
+
+        function getResultMessage() {
+            if (score === questions.length) {
+                return "🎉 Félicitations ! Tu es un vrai expert en manga ! 🎉";
+            } else if (score >= questions.length / 2) {
+                return "👍 Bien joué ! Tu connais bien tes mangas ! 👍";
+            } else {
+                return "😊 Pas mal, mais il est temps de relire tes mangas préférés ! 😊";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            submitBtn.style.display = "inline-block";
+            restartBtn.style.display = "none";
+            resultDiv.style.display = "none";
+            loadQuestion();
+        }
+
+        loadQuestion();
+
+        submitBtn.addEventListener("click", () => {
+            checkAnswers();
+        });
+
+        restartBtn.addEventListener("click", () => {
+            restartQuiz();
+        });
+    </script>
+</body>
+</html>
